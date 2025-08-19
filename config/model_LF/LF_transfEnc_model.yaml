@@ -1,0 +1,23 @@
+# @package _global_
+model_LF: 
+  _target_:               emg2qwerty.modules.TransformerEncoder
+  variant:                      base
+  d_input:                      -1         # overridden by mlp_features[-1] in BaseRecurrentModule or model_HF.d_output [if model_HF is not identity]
+  d_model:                      128
+  d_output:                     -1         # overridden by mlp_features[-1] in BaseRecurrentModule or model_HF.d_output [if model_HF is not identity]
+  linear_encoder_activation:    gelu                
+  linear_decoder_activation:    gelu              
+  n_head:                       4
+  dim_feedforward_factor:       4              
+  feedforward_activation:       swiglu                  
+  attention_dropout:            0.1           
+  ff_dropout:                   0.1                      
+  n_layers:                     4
+  include_PE:                   true      # positional embedding (in base variant) or rotary embedding (in llama variant)
+  rotary_base:                  10000     # only in llama model
+  max_sequence_length:          -1        # to be overridden        
+
+  window_size:                  0         # if > 0, the attention is computed only on the last window_size time steps
+
+  end_layer_pools:             [0]
+  end_layer_pool_mode:         'none'  # 'mean' or 'none

@@ -1,0 +1,12 @@
+# @package _global_
+model_HF: 
+  _target_:               emg2qwerty.modules.TemporalConvolution
+
+  d_input:                -1          # overridden by mlp_features[-1]*bands in BaseRecurrentModule
+  activation:             gelu        # gelu, relu, or also binary (but in the last layer is gelu)
+  norm:                   batchnorm    # none or batchnorm  
+  out_channels:           [ 64, 128, 150 ]
+  strides:                [ 6,  4,   2   ]
+  kernel_sizes:           [ 8,  6,   4   ]
+  padding:                0
+  

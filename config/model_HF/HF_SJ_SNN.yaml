@@ -1,0 +1,24 @@
+# @package _global_
+model_HF: 
+  _target_:               emg2qwerty.modules.SJ_SNN
+  d_input:                -1          # overridden by mlp_features[-1]*bands in BaseRecurrentModule
+  layer_sizes:            [256, 200, 150]
+  neuron_type:            PLIF 
+  norm:                   batchnorm    # none or batchnorm --- chunkwise....
+  HLfreq_ratio:           48
+  reduction_mode:         mean_mempot   # mean_act, last_mempot, mean_mempot
+  detach_hidden_on_chunks:    true  
+  decay_input:            false
+  v_reset:                0.0  # reset value for the membrane potential
+  detach_reset:           true
+  v_threshold:            1.0
+  alpha_surr_grad:        4.  # alpha for surrogate gradient
+  tau_mem:                8.
+
+  include_neurons_in_last_layer:    true
+  activation_post_reduction:        none
+
+  sparsity_spiking_activity: 0.0
+
+  tau_synapse_filter:     -1.  # -1. means no synapse filter
+  include_bias:           true

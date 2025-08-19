@@ -1,0 +1,28 @@
+# @package _global_
+model_HF:
+  _target_: emg2qwerty.nonlinear_models.SNN
+  d_input:                    -1   # overridden by mlp_features[-1]*bands in BaseRecurrentModule
+  layer_sizes:                [256]
+  neuron_type:                LIF  #  "LIF", "adLIF", "RLIF", "RadLIF", "GRU", "MemOutRadLIF", "RThreshadLIF"
+
+  HLfreq_ratio:               32
+  reduction_mode:             mean        # mean or last
+  detach_hidden_on_chunks:    true  
+  mem_out:                    false     # TO BE IMPLEMENTED membrane potential readout from the output layer
+
+
+  detach_reset:               false
+  threshold:                  1.0
+  dropout:                    0.0
+  norm:                       batchnorm
+  use_bias:                   false
+
+  bidirectional:              false
+  use_readout_layer:          false     # TO CHECK
+  use_simple_readout_layer:   false     # TO CHECK
+  use_readout_bias:           false     # TO CHECK
+
+  relative_spike:             false
+  multi_spike:                false
+
+  # implement option for LAYERWISE TIMECONSTANTS
